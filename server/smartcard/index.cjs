@@ -34,7 +34,20 @@ const ALL_QUERY = [
 let query = [...DEFAULT_QUERY];
 
 module.exports.init = (io) => {
-  let devices = new Devices();
+  let devices;
+  try {
+    devices = new Devices();
+  } catch (error) {
+    console.error('[Smartcard] Failed to initialize devices:', error.message);
+    io.emit('smc-error', {
+      status: 503,
+      description: 'Smart Card Reader Not Available',
+      data: {
+        message: 'No smart card reader hardware detected.',
+      },
+    });
+    return;
+  }
   devices.on('device-activated', (event) => {
     // console.log('device-activated');
     // console.log(devices);
