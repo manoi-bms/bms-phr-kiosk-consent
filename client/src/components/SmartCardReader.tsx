@@ -121,12 +121,24 @@ export default function SmartCardReader() {
         return (
           <div className="flex flex-col items-center justify-center min-h-[60vh] space-y-8">
             <div className="relative">
-              <div className="absolute inset-0 bg-primary/20 blur-3xl rounded-full animate-pulse"></div>
-              <CreditCard className="relative w-32 h-32 text-primary animate-pulse" strokeWidth={1.5} />
+              {/* Outer glow rings */}
+              <div className="absolute inset-0 bg-gradient-to-br from-primary/30 via-primary/20 to-transparent blur-3xl rounded-full animate-pulse"></div>
+              <div className="absolute inset-0 bg-primary/10 blur-2xl rounded-full animate-pulse" style={{animationDelay: '0.5s'}}></div>
+              
+              {/* Card icon with elegant styling */}
+              <div className="relative bg-gradient-to-br from-primary/10 to-primary/5 p-12 rounded-3xl border-2 border-primary/20 shadow-2xl backdrop-blur-sm">
+                <div className="absolute inset-0 bg-gradient-to-tr from-primary/5 to-transparent rounded-3xl"></div>
+                <CreditCard className="relative w-24 h-24 text-primary drop-shadow-lg animate-pulse" strokeWidth={1.5} />
+                {/* Decorative corner accents */}
+                <div className="absolute top-2 left-2 w-4 h-4 border-t-2 border-l-2 border-primary/40 rounded-tl-lg"></div>
+                <div className="absolute top-2 right-2 w-4 h-4 border-t-2 border-r-2 border-primary/40 rounded-tr-lg"></div>
+                <div className="absolute bottom-2 left-2 w-4 h-4 border-b-2 border-l-2 border-primary/40 rounded-bl-lg"></div>
+                <div className="absolute bottom-2 right-2 w-4 h-4 border-b-2 border-r-2 border-primary/40 rounded-br-lg"></div>
+              </div>
             </div>
             <div className="text-center space-y-4 max-w-md">
-              <h2 className="text-3xl font-bold tracking-tight">รอการใส่บัตรประชาชน</h2>
-              <p className="text-lg text-muted-foreground">
+              <h2 className="text-3xl font-bold tracking-tight bg-gradient-to-r from-foreground to-foreground/70 bg-clip-text">รอการใส่บัตรประชาชน</h2>
+              <p className="text-lg text-muted-foreground leading-relaxed">
                 กรุณาใส่บัตรประชาชนเข้าเครื่องอ่านบัตร<br />
                 เพื่อเริ่มกระบวนการให้ความยินยอม
               </p>

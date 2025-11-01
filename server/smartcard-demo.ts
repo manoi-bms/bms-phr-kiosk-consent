@@ -11,7 +11,7 @@ const demoCardData = {
   issueDate: '1 ม.ค. 2563',
   expireDate: '31 ธ.ค. 2573',
   address: '123 ถนนสุขุมวิท แขวงคลองเตย เขตคลองเตย กรุงเทพมหานคร 10110',
-  photo: 'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mNk+M9QDwADhgGAWjR9awAAAABJRU5ErkJggg==',
+  photo: '/demo-photo.jpg',
 };
 
 export function initDemoMode(io: SocketIOServer) {
