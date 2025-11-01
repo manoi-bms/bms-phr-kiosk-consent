@@ -101,6 +101,20 @@ export default function SmartCardReader() {
     setStatus('waiting');
   };
 
+  const handleSimulateInsert = () => {
+    if (socket) {
+      console.log('[Demo] Simulating card insert');
+      socket.emit('demo-insert-card');
+    }
+  };
+
+  const handleSimulateRemove = () => {
+    if (socket) {
+      console.log('[Demo] Simulating card remove');
+      socket.emit('demo-remove-card');
+    }
+  };
+
   const renderStatus = () => {
     switch (status) {
       case 'waiting':
@@ -213,14 +227,36 @@ export default function SmartCardReader() {
   };
 
   return (
-    <Card className="w-full max-w-4xl mx-auto">
-      <CardHeader>
-        <CardTitle className="text-center text-3xl">
-          ระบบอ่านบัตรประชาชนไทย
-        </CardTitle>
-      </CardHeader>
-      <CardContent>{renderStatus()}</CardContent>
-    </Card>
+    <div className="space-y-4">
+      {/* Demo Control Buttons */}
+      <div className="flex justify-center gap-4">
+        <Button
+          onClick={handleSimulateInsert}
+          variant="secondary"
+          size="sm"
+          disabled={status === 'reading' || status === 'consent'}
+        >
+          🎮 จำลองใส่บัตร
+        </Button>
+        <Button
+          onClick={handleSimulateRemove}
+          variant="secondary"
+          size="sm"
+          disabled={status === 'waiting'}
+        >
+          🎮 จำลองถอดบัตร
+        </Button>
+      </div>
+
+      <Card className="w-full max-w-4xl mx-auto">
+        <CardHeader>
+          <CardTitle className="text-center text-3xl">
+            ระบบอ่านบัตรประชาชนไทย
+          </CardTitle>
+        </CardHeader>
+        <CardContent>{renderStatus()}</CardContent>
+      </Card>
+    </div>
   );
 }
 
