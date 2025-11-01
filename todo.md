@@ -1,0 +1,11 @@
+# Project TODO
+
+- [x] ติดตั้ง dependencies สำหรับ smartcard reader (smartcard, socket.io, legacy-encoding, hex2imagebase64)
+- [x] คัดลอกโค้ดจาก thai-smartcard-nodejs repository มาใช้งาน
+- [x] สร้าง backend API สำหรับอ่านบัตรประชาชน
+- [x] สร้าง Socket.IO server สำหรับ real-time communication
+- [x] พัฒนา frontend UI สำหรับแสดงข้อมูลบัตรประชาชน
+- [x] สร้างหน้า consent screen เมื่อใส่บัตร
+- [x] เพิ่มฟังก์ชันรีเซ็ตหน้าจอเมื่อถอดบัตรออก
+- [x] ทดสอบการทำงานของระบบ
+- [x] สร้างคู่มือการใช้งาน (userGuide.md)
